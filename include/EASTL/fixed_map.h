@@ -106,14 +106,14 @@ namespace eastl
     public:
         /// fixed_map
         ///
+        /// The node pool is constructed on mBuffer directly; there is no separate
+        /// mAllocator.reset(mBuffer) afterwards.
         fixed_map()
-            : base_type(fixed_allocator_type(NULL))
+            : base_type(fixed_allocator_type(mBuffer))
         {
             #if EASTL_NAME_ENABLED
                 mAllocator.set_name(EASTL_FIXED_MAP_DEFAULT_NAME);
             #endif
-
-            mAllocator.reset(mBuffer);
         }
 
 
